@@ -143,3 +143,9 @@ GitHub: [@martinezc1](https://github.com/martinezc1)
 - [`chi_pull_dataset()`](https://martinezc1.github.io/chiOpenData/reference/chi_pull_dataset.md)
   : Pull a CHI Open Data dataset from the CHI Open Data catalog
 
+# Articles
+
+### All vignettes
+
+- [Getting Started with
+  chiOpenData](https://martinezc1.github.io/chiOpenData/articles/getting-started.md):
