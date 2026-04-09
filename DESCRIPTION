@@ -29,7 +29,8 @@ Imports:
 Suggests:
     curl,
     knitr,
-    ggplot2
+    ggplot2,
+    rmarkdown
 URL: https://martinezc1.github.io/chiOpenData/, https://github.com/martinezc1/chiOpenData
 BugReports: https://github.com/martinezc1/chiOpenData/issues
 VignetteBuilder: knitr
