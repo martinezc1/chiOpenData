@@ -1,7 +1,7 @@
 Package: chiOpenData
 Type: Package
-Title: Convenient Access to CHI Open Data API Endpoints
-Version: 0.1.1
+Title: Convenient Access to Chicago Open Data API Endpoints
+Version: 0.1.0
 Authors@R: 
     c(
       person("Christian", "Martinez", 
@@ -12,8 +12,8 @@ Authors@R:
                ORCID = "0009-0005-6026-6454"
              ))
     )
-Description: Provides helper functions to access datasets from the
-    CHI Open Data platform <https://data.cityofchicago.org/>. Functions return
+Description: Provides simple, reproducible access to datasets from the
+    Chicago Open Data portal <https://data.cityofchicago.org/>. Functions return
     results as tidy tibbles and support optional filtering, sorting,
     and row limits via the Socrata API.
 License: MIT + file LICENSE
@@ -35,8 +35,8 @@ Suggests:
     withr,
     webmockr,
     ggplot2
-URL: https://martinezc1.github.io/nysOpenData/, https://github.com/martinezc1/nysOpenData
-BugReports: https://github.com/martinezc1/nysOpenData/issues
+URL: https://martinezc1.github.io/chiOpenData/, https://github.com/martinezc1/chiOpenData
+BugReports: https://github.com/martinezc1/chiOpenData/issues
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Depends: 

@@ -4,16 +4,16 @@
 \name{chiOpenData-package}
 \alias{chiOpenData}
 \alias{chiOpenData-package}
-\title{chiOpenData: Convenient Access to CHI Open Data API Endpoints}
+\title{chiOpenData: Convenient Access to Chicago Open Data API Endpoints}
 \description{
-Provides helper functions to access datasets from the CHI Open Data platform \url{https://data.cityofchicago.org/}. Functions return results as tidy tibbles and support optional filtering, sorting, and row limits via the Socrata API.
+Provides simple, reproducible access to datasets from the Chicago Open Data portal \url{https://data.cityofchicago.org/}. Functions return results as tidy tibbles and support optional filtering, sorting, and row limits via the Socrata API.
 }
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://martinezc1.github.io/nysOpenData/}
-  \item \url{https://github.com/martinezc1/nysOpenData}
-  \item Report bugs at \url{https://github.com/martinezc1/nysOpenData/issues}
+  \item \url{https://martinezc1.github.io/chiOpenData/}
+  \item \url{https://github.com/martinezc1/chiOpenData}
+  \item Report bugs at \url{https://github.com/martinezc1/chiOpenData/issues}
 }
 
 }
