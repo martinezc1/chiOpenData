@@ -1,6 +1,4 @@
 
-<!-- README.md is generated from README.Rmd. Please edit that file -->
-
 # chiOpenData
 
 `chiOpenData` provides simple, reproducible access to Chicago-related
