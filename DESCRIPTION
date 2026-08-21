@@ -1,7 +1,7 @@
 Package: chiOpenData
 Type: Package
 Title: Convenient Access to Chicago Open Data API Endpoints
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: 
     c(
       person("Christian", "Martinez", 

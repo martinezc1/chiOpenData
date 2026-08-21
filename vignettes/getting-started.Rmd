@@ -11,8 +11,12 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE
 )
+
+has_chicago_api <- interactive() && curl::has_internet()
 ```
 
 ```{r setup}
@@ -34,7 +38,7 @@ The primary way to pull data in this package is the `chi_pull_dataset()` functio
 
 The first step would be to call the `chi_list_datasets()` to see what datasets are in the list and available to use in the `chi_pull_dataset()` function. This provides information for thousands of datasets found on the portal.
 
-```{r chi-list-datasets}
+```{r chi-list-datasets, eval=has_chicago_api}
 chi_list_datasets() |> head()
 ```
 
@@ -42,7 +46,7 @@ The output includes columns such as the dataset title, description, and link to 
 
 For instance, if we want to pull the dataset `Crimes - 2001 to Present`, we can use either of the methods below:
 
-```{r chi-311-pull}
+```{r chi-311-pull, eval=has_chicago_api}
 chi_motor_vehicle_collisions_data <- chi_pull_dataset(
   dataset = "ijzp-q8t2", limit = 2, timeout_sec = 90)
 
@@ -90,7 +94,7 @@ By using the `chi_pull_dataset()` function, we can gather the most recent crime 
 
 Let's take an example of 3 requests that occur on the street. The `chi_pull_dataset()` function can filter based off any of the columns in the dataset. To filter, we add `filters = list()` and put whatever filters we would like inside. From our `colnames` call before, we know that there is a column called "location_description" which we can use to accomplish this.
 
-```{r filter-location}
+```{r filter-location, eval=has_chicago_api}
 
 chicago_crimes_street <- chi_pull_dataset(dataset = "ijzp-q8t2",limit = 3, timeout_sec = 90, filters = list(location_description = "STREET"))
 chicago_crimes_street
@@ -104,7 +108,7 @@ Success! From calling the `chicago_crimes_2026` dataset we see there are only 3 
 
 One of the strongest qualities this function has is its ability to filter based off of multiple columns. Let's put everything together and get a dataset of *50* crimes that occur on the STREET that are not domestic.
 
-```{r filter-chi-crimes}
+```{r filter-chi-crimes, eval=has_chicago_api}
 # Creating the dataset
 chicago_crimes <- chi_pull_dataset(dataset = "ijzp-q8t2", limit = 50, timeout_sec = 90, filters = list(location_description = "STREET", domestic = FALSE))
 
@@ -131,7 +135,7 @@ Now that we have successfully pulled the data and have it in R, let's do a mini 
 
 To do this, we will create a bar graph of the crime types.
 
-```{r compaint-type-graph, fig.alt="Bar chart showing the frequency of crime types happening on the street that are not domestic.", fig.cap="Bar chart showing the frequency of crime types happening on the street that are not domestic.", fig.height=5, fig.width=7}
+```{r compaint-type-graph, eval=has_chicago_api, fig.alt="Bar chart showing the frequency of crime types happening on the street that are not domestic.", fig.cap="Bar chart showing the frequency of crime types happening on the street that are not domestic.", fig.height=5, fig.width=7}
 # Visualizing the distribution, ordered by frequency
 chicago_crimes |>
   count(primary_type) |>
@@ -160,4 +164,4 @@ As demonstrated in this vignette, the package provides a seamless workflow for t
 
 If you use this package for research or educational purposes, please cite it as follows:
 
-Martinez C (2026). chiOpenData: Convenient Access to Chicago Open Data API Endpoints. R package version 0.1.0, <https://martinezc1.github.io/chiOpenData/>.
+Martinez C (2026). chiOpenData: Convenient Access to Chicago Open Data API Endpoints. R package version 0.1.1, <https://martinezc1.github.io/chiOpenData/>.

@@ -200,7 +200,7 @@
 .chi_get_json <- function(endpoint, query, timeout_sec = 30) {
   if (!curl::has_internet()) {
     stop(
-      "No internet connection detected. This function requires access to data.ny.gov.",
+      "No internet connection detected. This function requires access to data.cityofchicago.org.",
       call. = FALSE
     )
   }
