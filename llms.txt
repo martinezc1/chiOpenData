@@ -7,7 +7,7 @@ directly from R, with **no API keys** or manual downloads required.
 Working directly with Socrata APIs can be cumbersome — `chiOpenData`
 simplifies this process into a clean, reproducible workflow.
 
-Version **0.1.0** introduces a streamlined, catalog-driven interface for
+Version **0.1.1** introduces a streamlined, catalog-driven interface for
 Chicago Open Data, extending the open data ecosystem beyond New York to
 support cross-city analysis and comparative civic research.
 
@@ -49,6 +49,7 @@ via
 ### Development version (GitHub)
 
 ``` r
+
 devtools::install_github("martinezc1/chiOpenData")
 ```
 
@@ -57,6 +58,7 @@ devtools::install_github("martinezc1/chiOpenData")
 ## Example
 
 ``` r
+
 library(chiOpenData)
 
 crime_data <- chi_pull_dataset(

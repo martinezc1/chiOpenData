@@ -1,18 +1,11 @@
 # Getting Started with chiOpenData
 
 ``` r
+
 knitr::opts_chunk$set(warning = FALSE, message = FALSE)
 library(chiOpenData)
 library(ggplot2)
 library(dplyr)
-#> 
-#> Attaching package: 'dplyr'
-#> The following objects are masked from 'package:stats':
-#> 
-#>     filter, lag
-#> The following objects are masked from 'package:base':
-#> 
-#>     intersect, setdiff, setequal, union
 ```
 
 ## Introduction
@@ -44,23 +37,8 @@ function. This provides information for thousands of datasets found on
 the portal.
 
 ``` r
+
 chi_list_datasets() |> head()
-#> # A tibble: 6 × 27
-#>   key   id    name  attribution attributionLink category createdAt dataUpdatedAt
-#>   <chr> <chr> <chr> <chr>       <chr>           <chr>    <chr>     <chr>        
-#> 1 dela… fuz6… Dela… City of Ch… https://www.ci… Sanitat… 2026-03-… 2026-03-31T1…
-#> 2 covi… e464… COVI… City of Ch… NA              Health … 2026-03-… 2026-03-26T2…
-#> 3 stre… u5ai… Stre… City of Ch… https://www.ch… Sanitat… 2026-03-… 2026-03-27T1…
-#> 4 chan… dw8r… Chan… City of Ch… https://www.ci… Transpo… 2026-03-… 2026-03-24T1…
-#> 5 buil… vxcc… Buil… City of Ch… https://www.ci… Buildin… 2026-03-… 2026-03-19T1…
-#> 6 buil… a9ab… Buil… City of Ch… https://www.ci… Buildin… 2026-03-… 2026-03-19T1…
-#> # ℹ 19 more variables: dataUri <chr>, description <chr>, domain <chr>,
-#> #   externalId <lgl>, hideFromCatalog <lgl>, hideFromDataJson <lgl>,
-#> #   license <chr>, metadataUpdatedAt <chr>, provenance <chr>, updatedAt <chr>,
-#> #   webUri <chr>, approvals <list>, tags <list>,
-#> #   `customFields.Metadata.Data Owner` <chr>,
-#> #   `customFields.Metadata.Time Period` <chr>,
-#> #   `customFields.Metadata.Changes and Other Historical Information Useful to Understanding This Dataset` <chr>, …
 ```
 
 The output includes columns such as the dataset title, description, and
@@ -75,6 +53,7 @@ For instance, if we want to pull the dataset `Crimes - 2001 to Present`,
 we can use either of the methods below:
 
 ``` r
+
 chi_motor_vehicle_collisions_data <- chi_pull_dataset(
   dataset = "ijzp-q8t2", limit = 2, timeout_sec = 90)
 
@@ -159,28 +138,13 @@ called “location_description” which we can use to accomplish this.
 
 ``` r
 
+
 chicago_crimes_street <- chi_pull_dataset(dataset = "ijzp-q8t2",limit = 3, timeout_sec = 90, filters = list(location_description = "STREET"))
 chicago_crimes_street
-#> # A tibble: 3 × 24
-#>         id case_number date                block   iucr primary_type description
-#>      <dbl> <chr>       <dttm>              <chr>  <dbl> <chr>        <chr>      
-#> 1 12131221 JD327000    2020-08-10 09:45:00 015XX…   326 ROBBERY      AGGRAVATED…
-#> 2 13061203 JG246126    2023-05-03 08:10:00 073XX…   486 BATTERY      DOMESTIC B…
-#> 3 13116982 JG312117    2023-06-23 04:44:00 040XX…   142 HOMICIDE     RECKLESS H…
-#> # ℹ 17 more variables: location_description <chr>, arrest <lgl>,
-#> #   domestic <lgl>, beat <dbl>, district <dbl>, ward <dbl>,
-#> #   community_area <dbl>, fbi_code <chr>, x_coordinate <dbl>,
-#> #   y_coordinate <dbl>, year <dbl>, updated_on <dttm>, latitude <dbl>,
-#> #   longitude <dbl>, location_latitude <dbl>, location_longitude <dbl>,
-#> #   location_human_address <chr>
 
 # Checking to see the filtering worked
 chicago_crimes_street |>
   distinct(location_description)
-#> # A tibble: 1 × 1
-#>   location_description
-#>   <chr>               
-#> 1 STREET
 ```
 
 Success! From calling the `chicago_crimes_2026` dataset we see there are
@@ -194,49 +158,23 @@ get a dataset of *50* crimes that occur on the STREET that are not
 domestic.
 
 ``` r
+
 # Creating the dataset
 chicago_crimes <- chi_pull_dataset(dataset = "ijzp-q8t2", limit = 50, timeout_sec = 90, filters = list(location_description = "STREET", domestic = FALSE))
 
 # Calling head of our new dataset
 chicago_crimes |>
   slice_head(n = 6)
-#> # A tibble: 6 × 24
-#>         id case_number date                block  iucr  primary_type description
-#>      <dbl> <chr>       <dttm>              <chr>  <chr> <chr>        <chr>      
-#> 1 12131221 JD327000    2020-08-10 09:45:00 015XX… 0326  ROBBERY      AGGRAVATED…
-#> 2 13116982 JG312117    2023-06-23 04:44:00 040XX… 0142  HOMICIDE     RECKLESS H…
-#> 3 12888104 JF469015    2022-11-10 03:47:00 072XX… 1477  WEAPONS VIO… RECKLESS F…
-#> 4 13129199 JG327622    2023-07-04 17:30:00 047XX… 0910  MOTOR VEHIC… AUTOMOBILE 
-#> 5 13179344 JG386917    2023-08-17 19:25:00 030XX… 0860  THEFT        RETAIL THE…
-#> 6 13183567 JG392073    2023-08-21 14:37:00 022XX… 1220  DECEPTIVE P… THEFT OF L…
-#> # ℹ 17 more variables: location_description <chr>, arrest <lgl>,
-#> #   domestic <lgl>, beat <dbl>, district <dbl>, ward <dbl>,
-#> #   community_area <dbl>, fbi_code <chr>, x_coordinate <dbl>,
-#> #   y_coordinate <dbl>, year <dbl>, updated_on <dttm>, latitude <dbl>,
-#> #   longitude <dbl>, location_latitude <dbl>, location_longitude <dbl>,
-#> #   location_human_address <chr>
 
 # Quick check to make sure our filtering worked
 chicago_crimes |>
   summarize(rows = n())
-#> # A tibble: 1 × 1
-#>    rows
-#>   <int>
-#> 1    50
 
 chicago_crimes |>
   distinct(location_description)
-#> # A tibble: 1 × 1
-#>   location_description
-#>   <chr>               
-#> 1 STREET
 
 chicago_crimes |>
   distinct(domestic)
-#> # A tibble: 1 × 1
-#>   domestic
-#>   <lgl>   
-#> 1 FALSE
 ```
 
 We successfully created our dataset that contains 50 requests regarding
@@ -251,6 +189,7 @@ are the main types of crimes.
 To do this, we will create a bar graph of the crime types.
 
 ``` r
+
 # Visualizing the distribution, ordered by frequency
 chicago_crimes |>
   count(primary_type) |>
@@ -266,13 +205,6 @@ chicago_crimes |>
     y = "Primary Crime Type"
   )
 ```
-
-![Bar chart showing the frequency of crime types happening on the street
-that are not
-domestic.](getting-started_files/figure-html/compaint-type-graph-1.png)
-
-Bar chart showing the frequency of crime types happening on the street
-that are not domestic.
 
 This graph shows us not only *which* crimes were committed, but *how
 many* of each crime occurred. This suggests that theft is the most
@@ -296,5 +228,5 @@ If you use this package for research or educational purposes, please
 cite it as follows:
 
 Martinez C (2026). chiOpenData: Convenient Access to Chicago Open Data
-API Endpoints. R package version 0.1.0,
+API Endpoints. R package version 0.1.1,
 <https://martinezc1.github.io/chiOpenData/>.

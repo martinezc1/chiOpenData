@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Getting Started with chiOpenData • chiOpenData</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Getting Started with chiOpenData">
 </head>
@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">chiOpenData</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,15 +71,7 @@ Martinez</h4>
 <code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/knitr/man/opts_chunk.html" class="external-link">opts_chunk</a></span><span class="op">$</span><span class="fu">set</span><span class="op">(</span>warning <span class="op">=</span> <span class="cn">FALSE</span>, message <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://martinezc1.github.io/chiOpenData/">chiOpenData</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Attaching package: 'dplyr'</span></span>
-<span><span class="co">#&gt; The following objects are masked from 'package:stats':</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;     filter, lag</span></span>
-<span><span class="co">#&gt; The following objects are masked from 'package:base':</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt;     intersect, setdiff, setequal, union</span></span></code></pre></div>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
@@ -103,23 +95,7 @@ to see what datasets are in the list and available to use in the
 <code><a href="../reference/chi_pull_dataset.html">chi_pull_dataset()</a></code> function. This provides information for
 thousands of datasets found on the portal.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/chi_list_datasets.html">chi_list_datasets</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 27</span></span></span>
-<span><span class="co">#&gt;   key   id    name  attribution attributionLink category createdAt dataUpdatedAt</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> dela… fuz6… Dela… City of Ch… https://www.ci… Sanitat… 2026-03-… 2026-03-31T1…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> covi… e464… COVI… City of Ch… <span style="color: #BB0000;">NA</span>              Health … 2026-03-… 2026-03-26T2…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> stre… u5ai… Stre… City of Ch… https://www.ch… Sanitat… 2026-03-… 2026-03-27T1…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> chan… dw8r… Chan… City of Ch… https://www.ci… Transpo… 2026-03-… 2026-03-24T1…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> buil… vxcc… Buil… City of Ch… https://www.ci… Buildin… 2026-03-… 2026-03-19T1…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> buil… a9ab… Buil… City of Ch… https://www.ci… Buildin… 2026-03-… 2026-03-19T1…</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 19 more variables: dataUri &lt;chr&gt;, description &lt;chr&gt;, domain &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   externalId &lt;lgl&gt;, hideFromCatalog &lt;lgl&gt;, hideFromDataJson &lt;lgl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   license &lt;chr&gt;, metadataUpdatedAt &lt;chr&gt;, provenance &lt;chr&gt;, updatedAt &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   webUri &lt;chr&gt;, approvals &lt;list&gt;, tags &lt;list&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   `customFields.Metadata.Data Owner` &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   `customFields.Metadata.Time Period` &lt;chr&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   `customFields.Metadata.Changes and Other Historical Information Useful to Understanding This Dataset` &lt;chr&gt;, …</span></span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/chi_list_datasets.html">chi_list_datasets</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>The output includes columns such as the dataset title, description,
 and link to the source. The most important fields are the dataset
 <code>key</code> and <code>id</code>. You need <strong>either</strong>
@@ -202,26 +178,10 @@ and put whatever filters we would like inside. From our
 <code class="sourceCode R"><span></span>
 <span><span class="va">chicago_crimes_street</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/chi_pull_dataset.html">chi_pull_dataset</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="st">"ijzp-q8t2"</span>,limit <span class="op">=</span> <span class="fl">3</span>, timeout_sec <span class="op">=</span> <span class="fl">90</span>, filters <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>location_description <span class="op">=</span> <span class="st">"STREET"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">chicago_crimes_street</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 24</span></span></span>
-<span><span class="co">#&gt;         id case_number date                block   iucr primary_type description</span></span>
-<span><span class="co">#&gt;      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 12<span style="text-decoration: underline;">131</span>221 JD327000    2020-08-10 <span style="color: #949494;">09:45:00</span> 015XX…   326 ROBBERY      AGGRAVATED…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 13<span style="text-decoration: underline;">061</span>203 JG246126    2023-05-03 <span style="color: #949494;">08:10:00</span> 073XX…   486 BATTERY      DOMESTIC B…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 13<span style="text-decoration: underline;">116</span>982 JG312117    2023-06-23 <span style="color: #949494;">04:44:00</span> 040XX…   142 HOMICIDE     RECKLESS H…</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 17 more variables: location_description &lt;chr&gt;, arrest &lt;lgl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   domestic &lt;lgl&gt;, beat &lt;dbl&gt;, district &lt;dbl&gt;, ward &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   community_area &lt;dbl&gt;, fbi_code &lt;chr&gt;, x_coordinate &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   y_coordinate &lt;dbl&gt;, year &lt;dbl&gt;, updated_on &lt;dttm&gt;, latitude &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   longitude &lt;dbl&gt;, location_latitude &lt;dbl&gt;, location_longitude &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   location_human_address &lt;chr&gt;</span></span></span>
 <span></span>
 <span><span class="co"># Checking to see the filtering worked</span></span>
 <span><span class="va">chicago_crimes_street</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">location_description</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 1</span></span></span>
-<span><span class="co">#&gt;   location_description</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> STREET</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">location_description</span><span class="op">)</span></span></code></pre></div>
 <p>Success! From calling the <code>chicago_crimes_2026</code> dataset we
 see there are only 3 rows of data, and from the <code><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct()</a></code>
 call we see the only location featured in our dataset is STREET.</p>
@@ -236,43 +196,16 @@ not domestic.</p>
 <span><span class="co"># Calling head of our new dataset</span></span>
 <span><span class="va">chicago_crimes</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_head</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 24</span></span></span>
-<span><span class="co">#&gt;         id case_number date                block  iucr  primary_type description</span></span>
-<span><span class="co">#&gt;      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;dttm&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 12<span style="text-decoration: underline;">131</span>221 JD327000    2020-08-10 <span style="color: #949494;">09:45:00</span> 015XX… 0326  ROBBERY      AGGRAVATED…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 13<span style="text-decoration: underline;">116</span>982 JG312117    2023-06-23 <span style="color: #949494;">04:44:00</span> 040XX… 0142  HOMICIDE     RECKLESS H…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 12<span style="text-decoration: underline;">888</span>104 JF469015    2022-11-10 <span style="color: #949494;">03:47:00</span> 072XX… 1477  WEAPONS VIO… RECKLESS F…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 13<span style="text-decoration: underline;">129</span>199 JG327622    2023-07-04 <span style="color: #949494;">17:30:00</span> 047XX… 0910  MOTOR VEHIC… AUTOMOBILE </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 13<span style="text-decoration: underline;">179</span>344 JG386917    2023-08-17 <span style="color: #949494;">19:25:00</span> 030XX… 0860  THEFT        RETAIL THE…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 13<span style="text-decoration: underline;">183</span>567 JG392073    2023-08-21 <span style="color: #949494;">14:37:00</span> 022XX… 1220  DECEPTIVE P… THEFT OF L…</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 17 more variables: location_description &lt;chr&gt;, arrest &lt;lgl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   domestic &lt;lgl&gt;, beat &lt;dbl&gt;, district &lt;dbl&gt;, ward &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   community_area &lt;dbl&gt;, fbi_code &lt;chr&gt;, x_coordinate &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   y_coordinate &lt;dbl&gt;, year &lt;dbl&gt;, updated_on &lt;dttm&gt;, latitude &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   longitude &lt;dbl&gt;, location_latitude &lt;dbl&gt;, location_longitude &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   location_human_address &lt;chr&gt;</span></span></span>
 <span></span>
 <span><span class="co"># Quick check to make sure our filtering worked</span></span>
 <span><span class="va">chicago_crimes</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarize</a></span><span class="op">(</span>rows <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 1</span></span></span>
-<span><span class="co">#&gt;    rows</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>    50</span></span>
 <span></span>
 <span><span class="va">chicago_crimes</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">location_description</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 1</span></span></span>
-<span><span class="co">#&gt;   location_description</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> STREET</span></span>
 <span></span>
 <span><span class="va">chicago_crimes</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">domestic</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 1</span></span></span>
-<span><span class="co">#&gt;   domestic</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> FALSE</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/distinct.html" class="external-link">distinct</a></span><span class="op">(</span><span class="va">domestic</span><span class="op">)</span></span></code></pre></div>
 <p>We successfully created our dataset that contains 50 requests
 regarding that are not domestic that happen on the street.</p>
 <div class="section level3">
@@ -297,12 +230,6 @@ figure out what are the main types of crimes.</p>
 <span>    x <span class="op">=</span> <span class="st">"Number of Crimes"</span>,</span>
 <span>    y <span class="op">=</span> <span class="st">"Primary Crime Type"</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<div class="figure">
-<img src="getting-started_files/figure-html/compaint-type-graph-1.png" class="r-plt" alt="Bar chart showing the frequency of crime types happening on the street that are not domestic." width="672"><p class="caption">
-Bar chart showing the frequency of crime types happening on the street
-that are not domestic.
-</p>
-</div>
 <p>This graph shows us not only <em>which</em> crimes were committed,
 but <em>how many</em> of each crime occurred. This suggests that theft
 is the most common crime type among recent non-domestic street
@@ -327,7 +254,7 @@ visualization.</p>
 <p>If you use this package for research or educational purposes, please
 cite it as follows:</p>
 <p>Martinez C (2026). chiOpenData: Convenient Access to Chicago Open
-Data API Endpoints. R package version 0.1.0, <a href="https://martinezc1.github.io/chiOpenData/" class="uri">https://martinezc1.github.io/chiOpenData/</a>.</p>
+Data API Endpoints. R package version 0.1.1, <a href="https://martinezc1.github.io/chiOpenData/" class="uri">https://martinezc1.github.io/chiOpenData/</a>.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
@@ -340,7 +267,7 @@ Data API Endpoints. R package version 0.1.0, <a href="https://martinezc1.github.
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
     </footer>
